@@ -1,0 +1,799 @@
+:root {
+  --bg: #080c17;
+  --deep: #050810;
+  --card: #101827;
+  --nav: #0b1120;
+  --border: #1d2940;
+  --gold: #ffd700;
+  --gold-soft: rgba(255, 215, 0, 0.13);
+  --green: #00e5a0;
+  --red: #ff4d6a;
+  --blue: #4d8dff;
+  --text: #e8edf5;
+  --muted: #8290aa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  color: inherit;
+}
+
+.app {
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(29, 41, 64, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 41, 64, 0.18) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.ticker {
+  height: 30px;
+  background: var(--deep);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker div {
+  display: inline-flex;
+  animation: ticker 35s linear infinite;
+}
+
+.ticker span {
+  padding: 8px 22px;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  font: 800 11px ui-monospace, monospace;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.layout {
+  height: calc(100% - 30px);
+  display: flex;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 250px;
+  background: var(--nav);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.brand {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand span,
+.profile span {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--gold), #b99800);
+  color: #070b14;
+  font-weight: 950;
+}
+
+.brand strong,
+.profile strong {
+  display: block;
+}
+
+.brand small,
+.profile small,
+small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+nav {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 12px;
+}
+
+nav button,
+.profile {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  padding: 11px 10px;
+  text-align: left;
+  font-weight: 750;
+}
+
+nav button:hover,
+.profile:hover {
+  background: rgba(29, 41, 64, 0.45);
+  color: var(--text);
+}
+
+nav button.active {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+nav em {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--gold);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 10px;
+}
+
+.profile {
+  border-radius: 0;
+  border-top: 1px solid var(--border);
+  padding: 14px 16px;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 76px;
+  background: var(--nav);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar h1 {
+  margin: 0 0 3px;
+  font-size: 20px;
+}
+
+.topbar p {
+  margin: 0;
+  color: var(--muted);
+  font: 650 11px ui-monospace, monospace;
+}
+
+.menuBtn {
+  display: none;
+}
+
+.topActions {
+  display: flex;
+  gap: 10px;
+}
+
+.topActions button,
+.sectionHeader button,
+.toolbar button {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-weight: 850;
+}
+
+.topActions span {
+  color: var(--green);
+}
+
+.content {
+  overflow: auto;
+  padding: 24px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kpi span,
+.info span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.kpi strong {
+  display: block;
+  margin: 9px 0 7px;
+  font-size: 28px;
+}
+
+.green {
+  color: var(--green);
+}
+
+.red {
+  color: var(--red);
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.blue {
+  color: var(--blue);
+}
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 16px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.sectionHeader p,
+.muted {
+  margin: 4px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.progress {
+  height: 4px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--green));
+}
+
+.taskList,
+.miniList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.task {
+  border: 1px solid rgba(255, 215, 0, 0.16);
+  background: rgba(255, 215, 0, 0.04);
+  border-radius: 11px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.task.done {
+  opacity: 0.6;
+  background: var(--deep);
+  border-color: var(--border);
+}
+
+.check {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  background: transparent;
+}
+
+.task.done .check {
+  background: var(--gold);
+  color: #070b14;
+}
+
+.task div {
+  flex: 1;
+  min-width: 0;
+}
+
+.task strong {
+  display: block;
+}
+
+.task small {
+  display: block;
+  margin-top: 4px;
+}
+
+.primary {
+  border: 0;
+  border-radius: 9px;
+  background: var(--gold);
+  color: #070b14;
+  padding: 9px 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.mini {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--deep);
+  border-radius: 11px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.mini span,
+.opTop span {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-weight: 950;
+}
+
+.mini div {
+  flex: 1;
+}
+
+.mini b {
+  color: var(--green);
+}
+
+.walletGrid,
+.opGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.walletCard {
+  border: 1px solid var(--border);
+  background: var(--deep);
+  border-radius: 11px;
+  padding: 14px;
+  text-align: left;
+}
+
+.walletCard b {
+  color: var(--gold);
+}
+
+.walletCard div {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.walletCard div span {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px 6px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.filters,
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.filters input,
+.filters select {
+  background: var(--deep);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.filters input {
+  flex: 1;
+}
+
+.opGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.opTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.opTop div {
+  flex: 1;
+}
+
+.op h3 {
+  margin: 0;
+}
+
+.op p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.op em {
+  color: var(--gold);
+  font-style: normal;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.info {
+  background: var(--deep);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px;
+}
+
+.info strong {
+  display: block;
+  margin-top: 5px;
+}
+
+.toolbar strong {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.toolbar button.active {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.table {
+  padding: 0;
+  overflow: hidden;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 130px 90px 90px 95px;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(29, 41, 64, 0.7);
+}
+
+.tableRow.done {
+  opacity: 0.6;
+}
+
+.tableRow button:first-child {
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.walletLayout {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 16px;
+}
+
+.walletList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.walletList button {
+  border: 1px solid var(--border);
+  background: var(--deep);
+  border-radius: 11px;
+  padding: 12px;
+  text-align: left;
+}
+
+.walletList button.active {
+  background: var(--gold-soft);
+  border-color: rgba(255, 215, 0, 0.35);
+}
+
+.walletHero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.walletHero h2 {
+  margin: 0;
+}
+
+.walletHero p {
+  color: var(--muted);
+}
+
+.bars {
+  height: 230px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding-top: 24px;
+}
+
+.bars button {
+  flex: 1;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, var(--green), rgba(0, 229, 160, 0.35));
+  position: relative;
+}
+
+.bars span {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.empty {
+  min-height: calc(100vh - 180px);
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.empty p {
+  max-width: 620px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.modalBg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(7px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  z-index: 50;
+}
+
+.modal {
+  width: min(520px, 100%);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+}
+
+.modal p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  border: 1px solid var(--border);
+  background: var(--deep);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: var(--card);
+  border: 1px solid rgba(255, 215, 0, 0.45);
+  border-radius: 12px;
+  padding: 13px 16px;
+  z-index: 60;
+}
+
+.scrim {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .dashboardGrid,
+  .walletLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .kpiGrid,
+  .walletGrid,
+  .opGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tableRow {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .sidebar {
+    position: fixed;
+    top: 30px;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-105%);
+    transition: 0.22s ease;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 30px 0 0;
+    background: rgba(0, 0, 0, 0.45);
+    border: 0;
+    z-index: 15;
+  }
+
+  .menuBtn {
+    display: block;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 10px;
+    padding: 9px 12px;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: 70px;
+    padding: 12px 14px;
+  }
+
+  .topActions button:not(:last-child) {
+    display: none;
+  }
+
+  .content {
+    padding: 14px;
+  }
+
+  .kpiGrid,
+  .walletGrid,
+  .opGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .task {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .task .primary {
+    width: 100%;
+  }
+
+  .filters,
+  .toolbar {
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+
+  .filters input,
+  .filters select {
+    width: 100%;
+  }
+
+  .toolbar strong {
+    margin-left: 0;
+  }
+
+  .tableRow {
+    grid-template-columns: 1fr;
+  }
+
+  .tableRow .primary {
+    width: 100%;
+  }
+
+  .walletHero {
+    align-items: flex-start;
+    gap: 14px;
+    flex-direction: column;
+  }
+
+  .walletHero .primary {
+    width: 100%;
+  }
+
+  .bars span {
+    display: none;
+  }
+
+  .toast {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+  }
+}
